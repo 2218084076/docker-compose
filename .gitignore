@@ -3,3 +3,5 @@ pgvector/init.sql
 /pgvector/data/
 /redis/redis_data/
 .idea
+/mysql/mysql_data/
+/es/es_data/

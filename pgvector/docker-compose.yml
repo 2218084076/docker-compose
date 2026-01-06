@@ -5,16 +5,16 @@ services:
     ports:
       - "5433:5432"
     environment:
-      - POSTGRES_DB=vectordb
       - POSTGRES_USER=vectorpg
       - POSTGRES_PASSWORD=vectorpg
       - POSTGRES_HOST_AUTH_METHOD=trust
     networks:
-      - pgvector-network
+      - pgvector_network
     volumes:
       - ./data/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
 
 networks:
-  pgvector-network:
+  pgvector_network:
     driver: bridge
     external: true

@@ -9,14 +9,17 @@ services:
       - "25672:25672"
       - "15671:15671"
       - "15672:15672"
-    restart: always
+    restart: unless-stopped
     environment:
       - TZ=Asia/Shanghai
       - RABBITMQ_DEFAULT_USER=rabbitmq
       - RABBITMQ_DEFAULT_PASS=rabbitmq
+    networks:
+      - rabbitmqnet
     volumes:
       - ./data:/var/lib/rabbitmq
 
 networks:
   rabbitmqnet:
+    driver: bridge
     external: true

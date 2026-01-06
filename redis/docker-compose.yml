@@ -1,21 +1,23 @@
 services:
   redis:
-    image: redis:latest
+    image: redis
     container_name: redis
     ports:
       - "6379:6379"
     volumes:
-      - ./redis_data:/data
+      - D:/Terry/develop/personal/docker-compose/redis/redis_data:/data
     environment:
       - REDIS_PASSWORD=123123
     networks:
-      - redisnet
+      - redis_net
     command: [ "redis-server", "--appendonly", "yes" ]
-    restart: always
+    restart: unless-stopped
 
 volumes:
   redis_data:
+    driver: local
 
 networks:
-  redisnet:
+  redis_net:
+    driver: bridge
     external: true
